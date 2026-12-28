@@ -118,7 +118,7 @@ class _ExtractionReviewScreenState extends State<ExtractionReviewScreen> {
     final txLabel = txTypeLabelsLong[_transactionType] ?? 'Transaction';
 
     final buffer = StringBuffer();
-    buffer.writeln('iStatis');
+    buffer.writeln('Arco Papers');
     buffer.writeln('$txLabel — $date');
     if (party.isNotEmpty) buffer.writeln('Party: $party');
     if (totalStr.isNotEmpty) buffer.writeln('Amount: $totalStr');

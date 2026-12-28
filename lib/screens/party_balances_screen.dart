@@ -161,7 +161,7 @@ class _SummaryRow extends StatelessWidget {
       children: [
         Expanded(
           child: _SummaryCard(
-            label: 'Owed to iStatis',
+            label: 'Owed to Arco Papers',
             amount: totalOwed,
             color: AppColorsResolver.link(context),
             icon: Icons.arrow_circle_up_outlined,
@@ -170,7 +170,7 @@ class _SummaryRow extends StatelessWidget {
         const SizedBox(width: AppSpacing.s3),
         Expanded(
           child: _SummaryCard(
-            label: 'iStatis Owes',
+            label: 'Arco Papers Owes',
             amount: totalOwing,
             color: AppColorsResolver.warning(context),
             icon: Icons.arrow_circle_down_outlined,
@@ -291,7 +291,7 @@ class _PartyCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  isOwed ? 'owes iStatis' : 'iStatis owes',
+                  isOwed ? 'owes Arco Papers' : 'Arco Papers owes',
                   style: AppText.caption.copyWith(
                     color: balanceColor.withOpacity(0.7),
                   ),

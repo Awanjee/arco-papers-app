@@ -1,4 +1,4 @@
-package com.example.istatis_app
+package com.example.arcopapers_app
 
 import io.flutter.embedding.android.FlutterActivity
 

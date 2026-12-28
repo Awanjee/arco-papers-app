@@ -501,7 +501,7 @@ class ArcoBrandMark extends StatelessWidget {
       ),
       alignment: Alignment.center,
       child: Text(
-        'i',
+        'A',
         style: AppText.body.copyWith(
           fontWeight: FontWeight.w800,
           color: AppColorsResolver.accentContrast(context),

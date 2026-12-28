@@ -63,7 +63,7 @@ class _BrandHeader extends StatelessWidget {
         const ArcoBrandMark(size: 48),
         const SizedBox(height: AppSpacing.s3),
         Text(
-          'iStatis',
+          'Arco Papers',
           style: AppText.h3.copyWith(color: AppColorsResolver.link(context)),
         ),
         const SizedBox(height: AppSpacing.s1),

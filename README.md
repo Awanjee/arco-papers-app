@@ -1,6 +1,6 @@
-# istatis-papers-app
+# Arco Papers App
 
-Flutter client for the iStatis AI platform. Web-first UI for staff and customers: AI chat, product catalogue, and quote requests against the Python FastAPI backend.
+Flutter client for the Arco Papers AI platform. Web-first UI for staff and customers: AI chat, product catalogue, and quote requests against the Python FastAPI backend.
 
 ## What this does
 
@@ -59,7 +59,7 @@ flutter run -d chrome `
 
 API base URL is in `lib/services/api_service.dart`:
 
-- Production: `https://istatis-papers-api.onrender.com`
+- Production: `https://arco-papers-api.onrender.com`
 - Local: uncomment `http://127.0.0.1:8000` when running Uvicorn locally
 
 Protected routes (`/quotes/history`, `/orders`) send the Supabase access token in the `Authorization: Bearer` header.

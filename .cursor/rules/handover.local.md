@@ -1,18 +1,18 @@
-# iStatis — Session Handover
+# Arco Papers — Session Handover
 *Generated end of long session — verify against actual 
 code before trusting*
 
 ## Current state summary
-Full-stack AI platform for iStatis (family paper 
+Full-stack AI platform for Arco Papers (family paper 
 business, Islamabad PK). Two repos, both deployed and 
 working in production.
 
 ## Repos
 - Flutter: `C:\Usama\Projects\istatis_app`
-  - Firebase: https://istatis-papers-app-6b721.web.app
+  - Firebase: https://arco-papers-app-6b721.web.app
   - GitHub: github.com/Awanjee/istatis-papers-app
 - API: `C:\Usama\Projects\istatis-papers`
-  - Render: https://istatis-papers-api.onrender.com
+  - Render: https://arco-papers-api.onrender.com
   - GitHub: github.com/Awanjee/istatis-papers-api
 
 ## Tech stack
@@ -83,7 +83,7 @@ Tables: tenants, categories, products, pricing_tiers,
 clients, quotes, orders, order_items
 
 - tenant_id on all tables (multi-tenancy ready)
-- iStatis is the only tenant currently
+- Arco Papers is the only tenant currently
 - RLS disabled for now
 - Products and pricing loaded from DB dynamically
   (not hardcoded anymore)
@@ -103,7 +103,7 @@ PYTHON_VERSION=3.12.0
 ## What's working in production
 - /chat — RAG agent with tool-calling, session memory
 - /quote — generates quote via LangChain, saves to 
-  Supabase, sends 2 emails (customer + iStatis)
+  Supabase, sends 2 emails (customer + Arco Papers)
 - /health — {"status":"ok","sessions":N}
 - Flutter: chat tab, catalogue tab, quote tab
 - Tender scraper — scrapes PPRA, Pakistan Post, 
