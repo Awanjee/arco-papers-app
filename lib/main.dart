@@ -10,11 +10,11 @@ import 'widgets/auth_gate.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const IstatisApp());
+  runApp(const ArcoPapersApp());
 }
 
-class IstatisApp extends StatelessWidget {
-  const IstatisApp({super.key});
+class ArcoPapersApp extends StatelessWidget {
+  const ArcoPapersApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +34,7 @@ class IstatisApp extends StatelessWidget {
       child: ServicesProvider(
         child: Consumer<ThemeProvider>(
           builder: (context, themeProvider, _) => MaterialApp(
-            title: 'iStatis',
+            title: 'Arco Papers',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,

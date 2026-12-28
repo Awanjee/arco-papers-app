@@ -33,7 +33,7 @@ class _HomeScreenState extends State<HomeScreen> {
   ];
 
   static const _titles = [
-    'iStatis Assistant',
+    'Arco Papers Assistant',
     'Product Catalogue',
     'Request a Quote',
     'Import Document',
@@ -188,13 +188,13 @@ class _ChatTabState extends State<_ChatTab> {
             const SizedBox(height: AppSpacing.s4),
             Text.rich(
               TextSpan(
-                text: 'i',
+                text: 'Arco ',
                 style: AppText.h2.copyWith(
                   color: AppColorsResolver.text1(context),
                 ),
                 children: [
                   TextSpan(
-                    text: 'Statis',
+                    text: 'Papers',
                     style: AppText.h2.copyWith(
                       color: AppColorsResolver.link(context),
                     ),

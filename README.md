@@ -1,6 +1,6 @@
-# istatis-papers-app
+# Arco Papers App
 
-Flutter client for the iStatis AI platform. Web-first UI for staff and customers: AI chat, product catalogue, and quote requests against the Python FastAPI backend.
+Flutter client for the Arco Papers AI platform. Web-first UI for staff and customers: AI chat, product catalogue, and quote requests against the Python FastAPI backend.
 
 ## What this does
 

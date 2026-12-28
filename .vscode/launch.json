@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "iStatis (Web)",
+      "name": "Arco Papers (Web)",
       "request": "launch",
       "type": "dart",
       "device": "chrome",

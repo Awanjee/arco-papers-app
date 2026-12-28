@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:istatis_app/screens/quote_screen.dart';
+import 'package:arcopapers_app/screens/quote_screen.dart';
 
 import '../data/products_data.dart';
 import '../models/product.dart';

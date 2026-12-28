@@ -1,5 +1,5 @@
 // =================================================================
-// iStatis Flutter theme — Paper light + Arco dark
+// Arco Papers Flutter theme — Paper light + Arco dark
 // Fonts: Plus Jakarta Sans (UI) + JetBrains Mono (data) + Noto Nastaliq Urdu
 // =================================================================
 
