@@ -9,10 +9,10 @@ working in production.
 
 ## Repos
 - Flutter: `C:\Usama\Projects\istatis_app`
-  - Firebase: https://istatis-papers-app-6b721.web.app
+  - Firebase: https://arco-papers-app-6b721.web.app
   - GitHub: github.com/Awanjee/istatis-papers-app
 - API: `C:\Usama\Projects\istatis-papers`
-  - Render: https://istatis-papers-api.onrender.com
+  - Render: https://arco-papers-api.onrender.com
   - GitHub: github.com/Awanjee/istatis-papers-api
 
 ## Tech stack

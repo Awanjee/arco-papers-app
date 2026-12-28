@@ -12,7 +12,7 @@ class SupabaseConfig {
 /// Production API host (override with --dart-define=API_URL=...).
 class ApiConfig {
   static const String productionUrl =
-      'https://istatis-papers-api.onrender.com';
+      'https://arco-papers-api.onrender.com';
 
   static const String baseUrl = String.fromEnvironment(
     'API_URL',
