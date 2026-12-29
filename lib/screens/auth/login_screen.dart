@@ -11,6 +11,11 @@ import 'signup_screen.dart';
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
+  /// Opens the login page; it closes itself once signed in.
+  static Future<void> open(BuildContext context) => Navigator.of(
+    context,
+  ).push(MaterialPageRoute<void>(builder: (_) => const LoginScreen()));
+
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
@@ -53,22 +58,34 @@ class _LoginScreenState extends State<LoginScreen> {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(error)));
+      return;
     }
+    Navigator.of(context).popUntil((route) => route.isFirst);
   }
 
   @override
   Widget build(BuildContext context) {
     return AuthShell(
       title: 'Log in',
-      subtitle: 'Access your quotes, catalogue, and assistant.',
-      footer: ArcoButton(
-        label: 'Create new account',
-        variant: ArcoButtonVariant.ghost,
-        onPressed: () {
-          Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => const SignupScreen()));
-        },
+      subtitle: 'See your quotes and orders.',
+      footer: Column(
+        children: [
+          ArcoButton(
+            label: 'Create new account',
+            variant: ArcoButtonVariant.ghost,
+            onPressed: () {
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (_) => const SignupScreen()));
+            },
+          ),
+          ArcoButton(
+            label: 'Back to the site',
+            variant: ArcoButtonVariant.ghost,
+            onPressed: () =>
+                Navigator.of(context).popUntil((route) => route.isFirst),
+          ),
+        ],
       ),
       child: Form(
         key: _formKey,

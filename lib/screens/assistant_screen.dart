@@ -1,119 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../providers/auth_provider.dart';
 import '../providers/chat_provider.dart';
-import '../providers/theme_provider.dart';
 import '../theme/app_theme.dart';
-import '../theme/arco_components.dart';
 import '../widgets/chat_bubble.dart';
 import '../widgets/chat_input.dart';
 import '../widgets/suggestion_chips.dart';
-import 'catalogue_screen.dart';
-import 'import_document_screen.dart';
-import 'quote_screen.dart';
-import 'transaction_history_screen.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+class AssistantScreen extends StatefulWidget {
+  const AssistantScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  State<AssistantScreen> createState() => _AssistantScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
-  int _currentIndex = 0;
-
-  static const _tabLabels = [
-    'Assistant',
-    'Catalogue',
-    'Quote',
-    'Import',
-    'Ledger',
-  ];
-
-  static const _titles = [
-    'Arco Papers Assistant',
-    'Product Catalogue',
-    'Request a Quote',
-    'Import Document',
-    'Ledger',
-  ];
-
-  static const _subtitles = [
-    'Ask about products, pricing & orders',
-    'Envelopes, paper & file carriers',
-    'Get a personalised quote by email',
-    'Receipts, khata pages & invoices',
-    'Confirmed transactions',
-  ];
-
-  List<Widget> get _screens => const [
-    _ChatTab(),
-    CatalogueScreen(),
-    QuoteScreen(),
-    ImportDocumentScreen(),
-    TransactionHistoryScreen(),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final themeProvider = context.watch<ThemeProvider>();
-
-    return Scaffold(
-      backgroundColor: AppColorsResolver.canvas(context),
-      appBar: ArcoTopBar(
-        title: _titles[_currentIndex],
-        subtitle: _subtitles[_currentIndex],
-        actions: [
-          IconButton(
-            icon: Icon(
-              themeProvider.isDark
-                  ? Icons.light_mode_outlined
-                  : Icons.dark_mode_outlined,
-              color: AppColorsResolver.text2(context),
-            ),
-            onPressed: themeProvider.toggle,
-            tooltip: themeProvider.isDark ? 'Light theme' : 'Dark theme',
-          ),
-          if (_currentIndex == 0)
-            IconButton(
-              icon: Icon(
-                Icons.refresh_outlined,
-                color: AppColorsResolver.text2(context),
-              ),
-              onPressed: () => context.read<ChatProvider>().clearMessages(),
-              tooltip: 'Clear chat',
-            ),
-          IconButton(
-            icon: Icon(Icons.logout, color: AppColorsResolver.text2(context)),
-            onPressed: () => context.read<AuthProvider>().signOut(),
-            tooltip: 'Log out',
-          ),
-        ],
-      ),
-      body: Column(
-        children: [
-          ArcoSegTabs(
-            labels: _tabLabels,
-            selectedIndex: _currentIndex,
-            onSelected: (i) => setState(() => _currentIndex = i),
-          ),
-          Expanded(child: _screens[_currentIndex]),
-        ],
-      ),
-    );
-  }
-}
-
-class _ChatTab extends StatefulWidget {
-  const _ChatTab();
-
-  @override
-  State<_ChatTab> createState() => _ChatTabState();
-}
-
-class _ChatTabState extends State<_ChatTab> {
+class _AssistantScreenState extends State<AssistantScreen> {
   final _scrollController = ScrollController();
 
   void _scrollToBottom() {
