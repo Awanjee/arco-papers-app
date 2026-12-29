@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 
 import '../config/supabase_config.dart';
-import '../models/quote_history_item.dart';
 
 class ApiService {
   final Dio _dio;
@@ -44,21 +43,5 @@ class ApiService {
       }
       return 'Error: ${e.message}';
     }
-  }
-
-  Future<List<QuoteHistoryItem>> getQuoteHistory() async {
-    final response = await _dio.get<List<dynamic>>('/quotes/history');
-    final data = response.data ?? [];
-    return data
-        .map((e) => QuoteHistoryItem.fromJson(e as Map<String, dynamic>))
-        .toList();
-  }
-
-  Future<OrderResult> createOrder(String quoteId) async {
-    final response = await _dio.post<Map<String, dynamic>>(
-      '/orders',
-      data: {'quote_id': quoteId},
-    );
-    return OrderResult.fromJson(response.data!);
   }
 }

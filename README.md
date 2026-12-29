@@ -21,12 +21,12 @@ Flutter client for the Arco Papers AI platform. Web-first UI for staff and custo
 | State | **Provider** + `ChangeNotifier` (`AuthProvider`, `ChatProvider`) |
 | HTTP | Dio |
 | Auth | `supabase_flutter` |
-| Backend | [istatis-papers-api](https://github.com/Awanjee/istatis-papers-api) on Render |
+| Backend | [arco-papers-api](https://github.com/Awanjee/arco-papers-api) (private repo) on Render |
 
 ## Project structure
 
 ```
-istatis_app/lib/
+arco-papers-app/lib/
 ├── main.dart
 ├── config/supabase_config.dart
 ├── providers/
@@ -47,7 +47,7 @@ istatis_app/lib/
 
 - Flutter SDK (see `pubspec.yaml` for Dart `^3.10.8`)
 - Supabase project (same as backend)
-- Running or deployed `istatis-papers-api`
+- Running or deployed `arco-papers-api`
 
 ## Configuration
 
@@ -64,12 +64,12 @@ API base URL is in `lib/services/api_service.dart`:
 - Production: `https://arco-papers-api.onrender.com`
 - Local: uncomment `http://127.0.0.1:8000` when running Uvicorn locally
 
-Protected routes (`/quotes/history`, `/orders`) send the Supabase access token in the `Authorization: Bearer` header.
+Protected routes (`/my/...`, `/admin/...`, `/extract/...`, `/chat`) send the Supabase access token in the `Authorization: Bearer` header.
 
 ## Local run
 
 ```powershell
-cd istatis_app
+cd arco-papers-app
 flutter pub get
 flutter run -d chrome --dart-define=SUPABASE_URL=... --dart-define=SUPABASE_ANON_KEY=...
 ```
@@ -91,4 +91,4 @@ For full flows (quote history, orders), run the backend locally or point at Rend
 
 ## Related
 
-- Backend: [istatis-papers-api](https://github.com/Awanjee/istatis-papers-api)
+- Backend: [arco-papers-api](https://github.com/Awanjee/arco-papers-api) (private repo)
