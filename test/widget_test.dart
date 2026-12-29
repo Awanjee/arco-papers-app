@@ -22,6 +22,8 @@ void main() {
     await tester.tap(find.text('My orders'));
     await tester.pump();
     expect(find.text('Log in to see your quotes and orders.'), findsOneWidget);
+    // Lets the catalogue request made at start-up finish.
+    await tester.pump(const Duration(seconds: 1));
   });
 
   test('quote list merges same product and spec', () {

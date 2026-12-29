@@ -6,8 +6,10 @@ Flutter client for the Arco Papers AI platform. Web-first UI for staff and custo
 
 - **Sign in / sign up** — Supabase Auth (email/password).
 - **AI assistant** — Chat tab calls `POST /chat` on the deployed API with a per-session `session_id`.
-- **Product catalogue** — Local product data and navigation.
-- **Request a quote** — Form posts to `POST /quote`; authenticated users can load quote history and create orders.
+- **Public site** — Home, catalogue, quote list and about pages, open without login.
+- **Product catalogue** — Loaded from `GET /catalogue`, with search and filters. Shows no prices.
+- **Request a quote** — A multi-item list sent to `POST /quote-requests`, as a guest or signed in. The sales team replies with a price.
+- **WhatsApp button** — Shown when `GET /public/config` returns a number (`SALES_WHATSAPP_NUMBER` on the API).
 - **Import** — Camera/gallery document upload with GPT-4o extraction and review flow.
 - **Ledger** — Transaction history and party balance tracking.
 
@@ -34,7 +36,7 @@ istatis_app/lib/
 ├── screens/
 │   ├── home_screen.dart      # Bottom nav: Chat | Catalogue | Quote
 │   ├── catalogue_screen.dart
-│   ├── quote_screen.dart
+│   ├── public/               # Home, about, quote list
 │   └── auth/
 ├── models/
 ├── widgets/
@@ -79,14 +81,13 @@ For full flows (quote history, orders), run the backend locally or point at Rend
 | Tab | Screen | Backend |
 |-----|--------|---------|
 | Chat | `HomeScreen` → chat tab | `POST /chat` |
-| Catalogue | `CatalogueScreen` | Mostly local `products_data.dart` |
-| Quote | `QuoteScreen` | `POST /quote`, `GET /quotes/history`, `POST /orders` |
+| Catalogue | `CatalogueScreen` | `GET /catalogue`, `GET /public/config` |
+| Quote list | `QuoteListScreen` | `POST /quote-requests` |
 
 ## Planned / not yet in app
 
 - Dedicated payment-status dashboard
 - WhatsApp message history in UI
-- Public marketing landing at `/` separate from authenticated portal
 
 ## Related
 

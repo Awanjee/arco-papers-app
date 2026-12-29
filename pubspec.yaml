@@ -1,5 +1,5 @@
 name: arcopapers_app
-description: "A new Flutter project."
+description: "Envelopes, paper and file carriers from a family paper manufacturer in Islamabad, Pakistan. Browse the catalogue and request a quote."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev

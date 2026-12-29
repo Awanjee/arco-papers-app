@@ -1,5 +1,8 @@
 /// One line of the visitor's quote list. Deliberately has no price.
 class QuoteListItem {
+  /// Same limit as the API.
+  static const maxSpecLength = 300;
+
   final String productId;
   final String productName;
   final String unit;
