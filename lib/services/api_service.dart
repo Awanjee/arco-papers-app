@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 
 import '../config/supabase_config.dart';
-import '../models/quote_request.dart';
 
 class ApiService {
   final Dio _dio;
@@ -43,19 +42,6 @@ class ApiService {
         return 'Connection timed out. Please try again.';
       }
       return 'Error: ${e.message}';
-    }
-  }
-
-  Future<QuoteResponse> requestQuote(QuoteRequest request) async {
-    try {
-      final response = await _dio.post('/quote', data: request.toJson());
-      return QuoteResponse.fromJson(response.data as Map<String, dynamic>);
-    } on DioException catch (e) {
-      return QuoteResponse(
-        success: false,
-        message: 'Error: ${e.message}',
-        quoteSummary: '',
-      );
     }
   }
 }

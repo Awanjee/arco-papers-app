@@ -607,33 +607,38 @@ class ArcoSegTabs extends StatelessWidget {
             final active = i == selectedIndex;
             return Padding(
               padding: EdgeInsets.only(right: i < labels.length - 1 ? 2 : 0),
-              child: Material(
-                color: Colors.transparent,
-                child: InkWell(
-                  onTap: () => onSelected(i),
-                  borderRadius: AppRadius.rSm,
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 150),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.s3,
-                      vertical: AppSpacing.s2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: active
-                          ? AppColorsResolver.surface1(context)
-                          : Colors.transparent,
-                      borderRadius: AppRadius.rSm,
-                      boxShadow: active && !AppColorsResolver.isLight(context)
-                          ? AppShadows.level1
-                          : null,
-                    ),
-                    child: Text(
-                      labels[i],
-                      style: AppText.smallFor(context).copyWith(
-                        fontWeight: active ? FontWeight.w600 : FontWeight.w500,
+              child: _ScrollIntoView(
+                when: active,
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: () => onSelected(i),
+                    borderRadius: AppRadius.rSm,
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 150),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.s3,
+                        vertical: AppSpacing.s2,
+                      ),
+                      decoration: BoxDecoration(
                         color: active
-                            ? AppColorsResolver.link(context)
-                            : AppColorsResolver.text3(context),
+                            ? AppColorsResolver.surface1(context)
+                            : Colors.transparent,
+                        borderRadius: AppRadius.rSm,
+                        boxShadow: active && !AppColorsResolver.isLight(context)
+                            ? AppShadows.level1
+                            : null,
+                      ),
+                      child: Text(
+                        labels[i],
+                        style: AppText.smallFor(context).copyWith(
+                          fontWeight: active
+                              ? FontWeight.w600
+                              : FontWeight.w500,
+                          color: active
+                              ? AppColorsResolver.link(context)
+                              : AppColorsResolver.text3(context),
+                        ),
                       ),
                     ),
                   ),
@@ -645,6 +650,46 @@ class ArcoSegTabs extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Scrolls the nearest scroll view, and only that one, to [child] when [when]
+/// becomes true. Keeps the selected tab on screen on narrow phones.
+class _ScrollIntoView extends StatefulWidget {
+  const _ScrollIntoView({required this.when, required this.child});
+
+  final bool when;
+  final Widget child;
+
+  @override
+  State<_ScrollIntoView> createState() => _ScrollIntoViewState();
+}
+
+class _ScrollIntoViewState extends State<_ScrollIntoView> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.when) _scroll();
+  }
+
+  @override
+  void didUpdateWidget(_ScrollIntoView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.when && !oldWidget.when) _scroll();
+  }
+
+  void _scroll() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      Scrollable.of(context).position.ensureVisible(
+        context.findRenderObject()!,
+        alignment: 0.5,
+        duration: const Duration(milliseconds: 150),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 class ArcoFieldLabel extends StatelessWidget {
