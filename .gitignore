@@ -48,5 +48,5 @@ app.*.map.json
 /android/app/release
 
 # Local Cursor rules (personal, not shared)
-.cursor/rules/profile.local.md
+.cursor/rules/*.local.md
 .cursor/rules/handover.global.md
