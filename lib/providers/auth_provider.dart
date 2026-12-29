@@ -15,9 +15,13 @@ class AuthProvider extends ChangeNotifier {
   bool get isLoading => _loading;
   String? get error => _error;
 
-  Session? get session => Supabase.instance.client.auth.currentSession;
+  /// Null until Supabase is ready, so public pages can render straight away.
+  Session? get session =>
+      _initialized ? Supabase.instance.client.auth.currentSession : null;
 
   bool get isAuthenticated => session != null;
+
+  String? get userId => session?.user.id;
 
   String? get userEmail => session?.user.email;
 
@@ -56,6 +60,7 @@ class AuthProvider extends ChangeNotifier {
     required String email,
     required String password,
   }) async {
+    if (!_initialized) return _error ?? 'Login is not available yet.';
     _error = null;
     notifyListeners();
     try {
@@ -80,6 +85,7 @@ class AuthProvider extends ChangeNotifier {
     required String password,
     String? fullName,
   }) async {
+    if (!_initialized) return _error ?? 'Sign-up is not available yet.';
     _error = null;
     notifyListeners();
     try {
